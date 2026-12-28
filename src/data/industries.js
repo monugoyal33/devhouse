@@ -1,0 +1,28 @@
+import { ShoppingCart, HeartPulse, GraduationCap, Building2, Plane, Briefcase } from 'lucide-react'
+
+export const industries = [
+  { id: 'e-commerce', icon: ShoppingCart, name: 'E-commerce', art: 'web-shop',
+    line: 'Storefronts that shorten the path from product to checkout.',
+    desc: 'Shoppers leave when a store is slow to browse or awkward to pay in. We design clear product pages and short checkouts, then build and promote them.',
+    build: ['Online store UI/UX design', 'Shopping app design for Android and iOS', 'Shopify and custom storefronts', 'Product promo videos'] },
+  { id: 'healthcare', icon: HeartPulse, name: 'Healthcare', art: 'app-health',
+    line: 'Calm, readable interfaces for patients and care teams.',
+    desc: 'Health information has to be understood at a glance. We design apps and websites with plain language, readable data and simple booking steps.',
+    build: ['Health and fitness app design', 'Clinic and practice websites', 'Appointment booking flows', 'Explainer videos for patients'] },
+  { id: 'education', icon: GraduationCap, name: 'Education', art: 'web-edu',
+    line: 'Course platforms that students find easy to follow.',
+    desc: 'Learners need to know what comes next. We design course pages, dashboards and enrolment flows that keep the next step obvious.',
+    build: ['School and academy websites', 'Learning platform UI design', 'Student and admin dashboards', 'Course promo videos'] },
+  { id: 'real-estate', icon: Building2, name: 'Real Estate', art: 'web-estate',
+    line: 'Listings and search that put the property first.',
+    desc: 'Buyers compare many homes in a short time. We build listing sites with fast search, clear details and an enquiry form on every property.',
+    build: ['Property listing websites', 'Search, filter and map screens', 'Enquiry and lead forms', 'Property showcase videos'] },
+  { id: 'travel', icon: Plane, name: 'Travel', art: 'app-travel',
+    line: 'Booking journeys that work from a phone.',
+    desc: 'Trips are often planned on a small screen. We design mobile-first booking flows with clear dates and prices, and videos that sell the destination.',
+    build: ['Travel agency websites', 'Booking app design', 'Itinerary and payment flows', 'Destination promo videos'] },
+  { id: 'business', icon: Briefcase, name: 'Business Services', art: 'web-corporate',
+    line: 'Credible websites and tools for service companies.',
+    desc: 'Clients check your website before they call. We give consultancies and service firms a clear site, and the internal tools that save admin time.',
+    build: ['Corporate website design', 'Custom web applications', 'Admin dashboards and CRMs', 'Brand introduction videos'] },
+]
