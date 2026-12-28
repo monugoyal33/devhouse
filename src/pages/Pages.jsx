@@ -170,7 +170,7 @@ const privacyText = [
   { title: 'How We Use Your Information', content: 'The information you provide is used solely to respond to your inquiry and to discuss potential project work. We do not use your information for marketing purposes without your explicit consent.' },
   { title: 'Information Sharing', content: 'We do not sell, trade, or share your personal information with third parties. Your information is kept strictly confidential and is only accessible to members of the DevHouse team who need it to respond to your inquiry.' },
   { title: 'Data Security', content: 'We take reasonable precautions to protect your personal information. However, no method of transmission over the internet is 100% secure. We cannot guarantee absolute security of your data.' },
-  { title: 'Contact', content: 'If you have any questions about this privacy policy or how we handle your information, please contact us at hello@devhouse.com.' },
+  { title: 'Contact', content: 'If you have any questions about this privacy policy or how we handle your information, please contact us at mohan.webdev123@gmail.com.' },
 ]
 export const Privacy = () => <Legal k="Legal" title="Privacy" em="Policy" name="Privacy Policy" lead="How we collect, use, and protect your personal information." items={privacyText} />
 
@@ -181,7 +181,7 @@ const termsText = [
   { title: 'Payment', content: 'Payment terms are agreed upon at the start of each project. DevHouse reserves the right to pause or discontinue work on a project if agreed payment milestones are not met.' },
   { title: 'Revisions', content: 'Each project includes a defined number of revision rounds as agreed in the project scope. Additional revisions beyond the agreed scope may be billed at an additional cost.' },
   { title: 'Limitation of Liability', content: 'DevHouse Technologies is not liable for any indirect, incidental, or consequential damages arising from the use of our services or deliverables. Our total liability is limited to the amount paid for the specific project.' },
-  { title: 'Contact', content: 'For questions about these terms, contact us at hello@devhouse.com.' },
+  { title: 'Contact', content: 'For questions about these terms, contact us at mohan.webdev123@gmail.com.' },
 ]
 export const Terms = () => <Legal k="Legal" title="Terms &amp;" em="Conditions" name="Terms &amp; Conditions" lead="Please read these terms carefully before engaging our services." items={termsText} />
 

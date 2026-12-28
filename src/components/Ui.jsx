@@ -86,11 +86,25 @@ export const ProjectCard = ({ p, i = 0, as: H = 'h3' }) => (
   </Link>
 )
 
-export const Faqs = ({ items, open = -1 }) => (
-  <div className="faqs">{items.map((f, i) => (
-    <details key={f.q} open={i === open || undefined} data-r style={{ '--i': i }}><summary><h3>{f.q}</h3><span><Plus size={17} aria-hidden="true" /></span></summary><p>{f.a}</p></details>
-  ))}</div>
-)
+export const Faqs = ({ items, open = -1 }) => {
+  const [active, setActive] = useState(open)
+  useEffect(() => setActive(open), [open, items])
+
+  return (
+    <div className="faqs">{items.map((f, i) => (
+      <details
+        key={f.q}
+        open={i === active || undefined}
+        onToggle={e => setActive(e.currentTarget.open ? i : current => current === i ? -1 : current)}
+        data-r
+        style={{ '--i': i }}
+      >
+        <summary><h3>{f.q}</h3><span><Plus size={17} aria-hidden="true" /></span></summary>
+        <p>{f.a}</p>
+      </details>
+    ))}</div>
+  )
+}
 
 export const Ticks = ({ items }) => <ul className="ticks">{items.map(x => <li key={x}><span><Check size={14} strokeWidth={3} aria-hidden="true" /></span>{x}</li>)}</ul>
 

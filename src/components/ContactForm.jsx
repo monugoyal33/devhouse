@@ -21,7 +21,7 @@ export default function ContactForm({ service = '' }) {
     ev.preventDefault()
     const x = {}
     if (!v.name.trim()) x.name = 'Enter your full name.'
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) x.email = 'Enter a valid email, like name@company.com.'
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) x.email = 'Enter a valid email, like mohan.webdev123@gmail.com.'
     if (!v.service) x.service = 'Choose a service.'
     if (!v.message.trim()) x.message = 'Tell us a little about your project.'
     setE(x)

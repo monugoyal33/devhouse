@@ -3,7 +3,7 @@ export const site = {
   name: 'DevHouse',
   legalName: 'DevHouse Technologies',
   url: 'https://www.devhouse.com',      // your live domain, no slash at the end
-  email: 'hello@devhouse.com',
+  email: 'mohan.webdev123@gmail.com',
   phone: '+91 9001124557',
   whatsapp: '919001124557',             // digits only, with country code
   // Optional: a URL that accepts a JSON POST (Formspree, your Laravel API...).
