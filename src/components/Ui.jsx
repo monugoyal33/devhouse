@@ -79,12 +79,18 @@ export const ServiceCard = ({ s, i = 0 }) => (
   </Link>
 )
 
-export const ProjectCard = ({ p, i = 0, as: H = 'h3' }) => (
-  <Link to={`/portfolio/${p.slug}/`} className="pc" style={{ '--i': i }}>
-    <span className="pc-p">{p.image ? <img src={p.image} alt={p.title} loading="lazy" /> : <Art kind={p.art} label={`${p.title} illustration`} />}</span>
-    <span className="pc-b"><small>{p.category}</small><H>{p.title}</H><span className="tx">{p.shortDescription}</span><span className="go"><ArrowRight size={19} aria-hidden="true" /></span></span>
-  </Link>
-)
+export const ProjectCard = ({ p, i = 0, as: H = 'h3' }) => {
+  const CardLink = p.liveUrl ? 'a' : Link
+  const linkProps = p.liveUrl
+    ? { href: p.liveUrl, target: '_blank', rel: 'noopener noreferrer' }
+    : { to: `/portfolio/${p.slug}/` }
+  return (
+    <CardLink {...linkProps} className="pc" style={{ '--i': i }}>
+      <span className="pc-p">{p.image ? <img src={p.image} alt={p.title} loading="lazy" /> : <Art kind={p.art} label={`${p.title} illustration`} />}</span>
+      <span className="pc-b"><small>{p.category}</small><H>{p.title}</H><span className="tx">{p.shortDescription}</span><span className="go"><ArrowRight size={19} aria-hidden="true" /></span></span>
+    </CardLink>
+  )
+}
 
 export const Faqs = ({ items, open = -1 }) => {
   const [active, setActive] = useState(open)

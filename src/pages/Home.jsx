@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Boxes, CheckCircle2, Clock, Code2, FolderCheck, LayoutTemplate, MessageSquare, Palette, Play, Quote, Route, Server, ShieldCheck, ShoppingCart, Star, Video, Workflow, Clapperboard, Sparkles, MonitorPlay, TrendingUp, Mail, Phone } from 'lucide-react'
 import { Part } from '../components/Art.jsx'
 import Art from '../components/Art.jsx'
-import { Btn, Count, Faqs, Head, ProjectCard, Ribbon, ServiceCard } from '../components/Ui.jsx'
-import { IndustryRail, TechRows, Timelines, Workspace } from '../components/Blocks.jsx'
+import { Btn, Count, Faqs, Head, Ribbon, ServiceCard } from '../components/Ui.jsx'
+import { IndustryRail, ProjectCarousel, TechRows, Timelines, Workspace } from '../components/Blocks.jsx'
 import ContactForm from '../components/ContactForm.jsx'
 import { services } from '../data/services.js'
 import { projects } from '../data/projects.js'
@@ -45,7 +45,7 @@ function Hero() {
 }
 
 export default function Home() {
-  const featured = services.map(s => projects.find(p => p.categorySlug === s.id))
+  const featured = projects
   const [web, app, dev, vid] = services
   return (
     <>
@@ -82,7 +82,7 @@ export default function Home() {
 
       <section className="sec tint"><div className="wrap">
         <div className="head two" data-r><div><p className="k">Portfolio</p><h2 className="h2">Featured <em>Projects</em></h2></div><div className="rt"><Btn to="/portfolio/" kind="line">View all projects</Btn></div></div>
-        <div className="pcs four">{featured.map((p, i) => <div key={p.id} data-r style={{ '--i': i }}><ProjectCard p={p} /></div>)}</div>
+        <ProjectCarousel projects={featured} />
       </div></section>
 
       <section className="sec"><div className="wrap vidx">

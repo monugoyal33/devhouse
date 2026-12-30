@@ -71,7 +71,7 @@ export function ServiceDetail() {
       <div className="got dk" data-r><Ribbon kind="card" /><h2>What you receive</h2><Ticks items={s.deliverables} /><h3>Tools we use</h3><div className="chips">{s.tools.map(t => <span key={t}>{t}</span>)}</div></div>
     </div></section>
     <section className="sec flow"><Ribbon kind="flow" /><div className="wrap"><Head k="Our process" title="How We" em="Deliver" /><ol className="steps five">{s.process.map((p, i) => <li key={p.step} data-r style={{ '--i': i }}><i aria-hidden="true">{i + 1}</i><h3>{p.title}</h3><p>{p.desc}</p></li>)}</ol></div></section>
-    <section className="sec"><div className="wrap"><Head k="Related work" title={`${s.short} Projects`} em="We've Delivered" /><div className="pcs">{rel.map((p, i) => <div key={p.id} data-r style={{ '--i': i }}><ProjectCard p={p} /></div>)}</div></div></section>
+    {rel.length > 0 && <section className="sec"><div className="wrap"><Head k="Related work" title={`${s.short} Projects`} em="We've Delivered" /><div className="pcs">{rel.map((p, i) => <div key={p.id} data-r style={{ '--i': i }}><ProjectCard p={p} /></div>)}</div></div></section>}
     <section className="sec tint"><div className="wrap half top"><div data-r><p className="k">FAQ</p><h2 className="h2">{s.short} Service <em>Questions</em></h2><p className="ld">Can't find what you're looking for? <Link to="/contact/" className="in">Contact us</Link> directly.</p></div><Faqs items={s.faqs} open={0} /></div></section>
     <section className="sec"><div className="wrap"><Head k="Other services" title="Often Combined" em="With" /><div className="svs three">{services.filter(x => x !== s).map((x, i) => <ServiceCard key={x.id} s={x} i={i} />)}</div></div></section>
     <Cta />
@@ -105,7 +105,7 @@ export function Portfolio() {
   return <>
     <Hero k="Portfolio" title="Projects We've" em="Delivered" crumbs={[['Portfolio']]} art={['web-corporate', 'app-food']}>Our work across website design, mobile app design, development, and video creation.</Hero>
     <section className="sec"><div className="wrap">
-      <div className="fil" role="group" aria-label="Filter projects">{[['', 'All'], ...services.map(s => [s.id, s.short])].map(([v, n]) => <button key={v} aria-pressed={a === v} onClick={() => setA(v)}>{n}<small>{v ? projects.filter(p => p.categorySlug === v).length : projects.length}</small></button>)}</div>
+      <div className="fil" role="group" aria-label="Filter projects">{[['', 'All'], ...services.filter(s => s.id !== 'web-backend-development').map(s => [s.id, s.short])].map(([v, n]) => <button key={v} aria-pressed={a === v} onClick={() => setA(v)}>{n}<small>{v ? projects.filter(p => p.categorySlug === v).length : projects.length}</small></button>)}</div>
       <div className="pcs" key={a}>{list.map((p, i) => <div key={p.id} className="popin" style={{ '--i': i }}><ProjectCard p={p} as="h2" /></div>)}</div>
     </div></section>
     <Cta>Let's discuss your requirements and explore how we can help.</Cta>
@@ -129,7 +129,7 @@ export function ProjectDetails() {
         <aside><div className="got dk"><Ribbon kind="card" /><h3>Service</h3><p><Link to={s.href}>{s.title}</Link></p><h3>Tools used</h3><div className="chips">{p.tools.map(t => <span key={t}>{t}</span>)}</div>{p.liveUrl && <p><a href={p.liveUrl} target="_blank" rel="noopener noreferrer">View live <ExternalLink size={15} aria-hidden="true" /></a></p>}<h3>Want something similar?</h3><Btn to="/contact/">Get a Quote</Btn></div></aside>
       </div>
     </div></section>
-    <section className="sec tint"><div className="wrap"><Head k="More work" title="Related" em="Projects" /><div className="pcs two">{rel.map((x, i) => <div key={x.id} data-r style={{ '--i': i }}><ProjectCard p={x} /></div>)}</div></div></section>
+    {rel.length > 0 && <section className="sec tint"><div className="wrap"><Head k="More work" title="Related" em="Projects" /><div className="pcs two">{rel.map((x, i) => <div key={x.id} data-r style={{ '--i': i }}><ProjectCard p={x} /></div>)}</div></div></section>}
     <Cta title="Like What" em="You See?" label="Start a Project">Let's talk about how we can build something great for your business.</Cta>
   </>
 }

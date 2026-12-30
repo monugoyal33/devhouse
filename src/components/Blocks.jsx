@@ -5,7 +5,7 @@ import { industries } from '../data/industries.js'
 import { timelines } from '../data/process.js'
 import { technologies } from '../data/technologies.js'
 import Art from './Art.jsx'
-import { Btn, Head } from './Ui.jsx'
+import { Btn, Head, ProjectCard } from './Ui.jsx'
 
 /* Tabs that move the picture cards. Swiping the cards moves the tabs. */
 export function IndustryRail() {
@@ -34,6 +34,75 @@ export function IndustryRail() {
         <button className="arw n" aria-label="Next industry" disabled={at === industries.length - 1} onClick={() => go(at + 1)}><ArrowRight size={22} /></button>
       </div>
     </>
+  )
+}
+
+export function ProjectCarousel({ projects }) {
+  const rail = useRef(null)
+  const active = useRef(0)
+  const reset = useRef(null)
+  const [paused, setPaused] = useState(false)
+  const resetTo = index => {
+    const el = rail.current
+    if (!el || !el.children[index]) return
+    el.style.scrollBehavior = 'auto'
+    el.scrollLeft = el.children[index].offsetLeft - el.children[0].offsetLeft
+    el.style.scrollBehavior = ''
+    active.current = index
+  }
+  const go = direction => {
+    const el = rail.current
+    if (!el) return
+    const next = Math.max(0, Math.min(projects.length + 1, active.current + direction))
+    const slide = el.children[next]
+    if (!slide) return
+    el.scrollTo({ left: slide.offsetLeft - el.children[0].offsetLeft, behavior: 'smooth' })
+    active.current = next
+    if (next === 0 || next === projects.length + 1) {
+      clearTimeout(reset.current)
+      reset.current = setTimeout(() => resetTo(next === 0 ? projects.length : 1), 600)
+    }
+  }
+  useEffect(() => {
+    const el = rail.current
+    if (!el || projects.length < 2) return
+    resetTo(1)
+  }, [projects.length])
+  useEffect(() => {
+    if (paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const interval = setInterval(() => go(1), 3500)
+    return () => clearInterval(interval)
+  }, [paused, projects.length])
+  useEffect(() => () => clearTimeout(reset.current), [])
+  const updateActive = e => {
+    const el = e.currentTarget
+    let nearest = 0
+    let distance = Infinity
+    Array.from(el.children).forEach((slide, i) => {
+      const offset = slide.getBoundingClientRect().left - el.getBoundingClientRect().left
+      const delta = Math.abs(offset)
+      if (delta < distance) {
+        nearest = i
+        distance = delta
+      }
+    })
+    active.current = nearest
+    if (nearest === 0 || nearest === projects.length + 1) {
+      clearTimeout(reset.current)
+      reset.current = setTimeout(() => {
+        resetTo(nearest === 0 ? projects.length : 1)
+      }, 600)
+    }
+  }
+  const slides = [projects[projects.length - 1], ...projects, ...projects.slice(0, 4)]
+  return (
+    <div className="project-carousel" role="region" aria-roledescription="carousel" aria-label="Featured projects" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <button type="button" className="arw p" aria-label="Previous project" onClick={() => go(-1)}><ArrowLeft size={22} aria-hidden="true" /></button>
+      <div className="project-track" ref={rail} onScroll={updateActive}>
+        {slides.map((p, i) => <div key={`${p.id}-${i}`} className="project-slide" role="group" aria-roledescription="slide" aria-label={`${((i - 1 + projects.length) % projects.length) + 1} of ${projects.length}: ${p.title}`} data-r={i > 0 && i <= projects.length ? '' : undefined} style={{ '--i': (i - 1 + projects.length) % projects.length }}><ProjectCard p={p} /></div>)}
+      </div>
+      <button type="button" className="arw n" aria-label="Next project" onClick={() => go(1)}><ArrowRight size={22} aria-hidden="true" /></button>
+    </div>
   )
 }
 
