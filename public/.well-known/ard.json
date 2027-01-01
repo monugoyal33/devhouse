@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "entries": [
+    {
+      "name": "DevHouse home",
+      "type": "page",
+      "target": "https://devhouse-omega.vercel.app/"
+    },
+    {
+      "name": "Services",
+      "type": "page",
+      "target": "https://devhouse-omega.vercel.app/services/"
+    },
+    {
+      "name": "Portfolio",
+      "type": "page",
+      "target": "https://devhouse-omega.vercel.app/portfolio/"
+    },
+    {
+      "name": "Contact form",
+      "type": "form",
+      "target": "https://devhouse-omega.vercel.app/contact/"
+    }
+  ]
+}

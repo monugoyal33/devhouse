@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ChevronRight, Clock, Code2, Database, Eye, ExternalLink, Figma, Film, Heart, Layout as LayoutIcon, Mail, Phone, Server, Shield, ShoppingCart, Target, Users, Zap } from 'lucide-react'
 import Art, { Part } from '../components/Art.jsx'
-import { Btn, Cta, Faqs, Head, ProjectCard, Ribbon, ServiceCard, Ticks } from '../components/Ui.jsx'
+import { Btn, Cta, Faqs, Head, ProjectCard, ProjectImage, Ribbon, ServiceCard, Ticks } from '../components/Ui.jsx'
 import { Timelines, Workspace } from '../components/Blocks.jsx'
 import ContactForm from '../components/ContactForm.jsx'
 import { services } from '../data/services.js'
@@ -121,7 +121,7 @@ export function ProjectDetails() {
   return <>
     <Hero k={p.category} title={p.title} crumbs={[['Portfolio', '/portfolio/'], [p.title]]}>{p.shortDescription}</Hero>
     <section className="sec pd"><div className="wrap">
-      <div className="pd-p" data-r>{p.image ? <img src={p.image} alt={p.title} /> : <Art kind={p.art} label={`${p.title} illustration`} />}</div>
+      <div className="pd-p" data-r>{p.image ? <ProjectImage p={p} sizes="(max-width: 900px) 100vw, 80vw" /> : <Art kind={p.art} label={`${p.title} illustration`} />}</div>
       <div className="pd-g">
         <div><div data-r><h2>Project Overview</h2><p className="ld">{p.projectOverview}</p></div>
           <div data-r><h2>Project Objectives</h2><ol>{p.objectives.map(o => <li key={o}>{o}</li>)}</ol></div>

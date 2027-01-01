@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, ArrowUp, BadgeCheck, ChevronDown, Clock, Facebook, Instagram, Linkedin, Mail, Menu, MessageCircle, Phone, Send, Twitter, X, Layers } from 'lucide-react'
 import { navLinks, companyLinks } from '../data/navigation.js'
 import { services } from '../data/services.js'
@@ -15,18 +15,90 @@ const Logo = () => (
   </Link>
 )
 
+let contactToolRegistered = false
+
+function AgentTools() {
+  const navigate = useNavigate()
+  useEffect(() => {
+    const manager = window.toolManager
+    if (!manager || typeof manager.registerTool !== 'function' || contactToolRegistered) return
+
+    contactToolRegistered = true
+    const register = async () => {
+      try {
+        await manager.registerTool({
+          name: 'open-contact-form',
+          naturalLanguageProperties: {
+            title: 'Open the DevHouse contact form',
+            description: 'Open the public contact form. The visitor reviews and submits the form themselves; this tool does not send messages.',
+            inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+            outputSchema: {
+              type: 'object',
+              properties: {
+                path: { type: 'string' },
+                manualSubmitRequired: { type: 'boolean' },
+              },
+              required: ['path', 'manualSubmitRequired'],
+            },
+          },
+          async execute() {
+            navigate('/contact/')
+            return { path: '/contact/', manualSubmitRequired: true }
+          },
+        })
+      } catch (error) {
+        contactToolRegistered = false
+        console.error('Could not register the WebMCP contact-form tool.', error)
+      }
+    }
+    void register()
+  }, [navigate])
+  return null
+}
+
 function Header() {
   const { pathname } = useLocation()
   const at = clean(pathname)
   const [open, setOpen] = useState(false)
   const [shut, setShut] = useState(false)
   const [down, setDown] = useState(false)
+  const menuRef = useRef(null)
+  const triggerRef = useRef(null)
+  const wasOpen = useRef(false)
   useEffect(() => { setOpen(false); setShut(true); const id = setTimeout(() => setShut(false), 350); return () => clearTimeout(id) }, [pathname])
   useEffect(() => { const f = () => setDown(scrollY > 40); f(); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f) }, [])
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    const k = e => e.key === 'Escape' && setOpen(false)
-    addEventListener('keydown', k); return () => { removeEventListener('keydown', k); document.body.style.overflow = '' }
+    if (!open) {
+      if (wasOpen.current) triggerRef.current?.focus()
+      wasOpen.current = false
+      return
+    }
+    wasOpen.current = true
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const focusTimeout = setTimeout(() => {
+      menuRef.current?.querySelector('button')?.focus()
+    }, 0)
+    const focusable = () => [...(menuRef.current?.querySelectorAll('a[href], button:not([disabled])') || [])]
+    const k = e => {
+      if (e.key === 'Escape') setOpen(false)
+      if (e.key !== 'Tab') return
+      const items = focusable()
+      if (!items.length) return
+      if (e.shiftKey && document.activeElement === items[0]) {
+        e.preventDefault()
+        items[items.length - 1].focus()
+      } else if (!e.shiftKey && document.activeElement === items[items.length - 1]) {
+        e.preventDefault()
+        items[0].focus()
+      }
+    }
+    addEventListener('keydown', k)
+    return () => {
+      clearTimeout(focusTimeout)
+      removeEventListener('keydown', k)
+      document.body.style.overflow = previousOverflow
+    }
   }, [open])
   const on = h => (h === '/' ? at === '/' : at.startsWith(h))
   return (
@@ -50,11 +122,11 @@ function Header() {
           </div>))}
         </nav>
         <Btn to="/contact/" kind="pill" icon={Send} arrow={false}>Get a Quote</Btn>
-        <button className="burger" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}><Menu size={30} /></button>
+        <button ref={triggerRef} className="burger" aria-label="Open menu" aria-controls="mobile-navigation" aria-expanded={open} onClick={() => setOpen(true)}><Menu size={30} /></button>
       </div></header>
-      <div className={`mnav ${open ? 'open' : ''}`} inert={open ? undefined : ''}>
+      <div ref={menuRef} id="mobile-navigation" className={`mnav ${open ? 'open' : ''}`} role="dialog" aria-label="Site navigation" aria-modal={open ? 'true' : undefined} inert={open ? undefined : ''}>
         <div className="mn-t"><Logo /><button aria-label="Close menu" onClick={() => setOpen(false)}><X size={26} /></button></div>
-        <nav aria-label="Mobile">{navLinks.map(l => <div key={l.href}><Link to={l.href} className={on(l.href) ? 'on' : undefined}>{l.label}<ArrowRight size={18} aria-hidden="true" /></Link>{l.mega && <div className="mn-s">{services.map(s => <Link key={s.id} to={s.href}>{s.title}</Link>)}</div>}</div>)}</nav>
+        <nav aria-label="Mobile">{navLinks.map(l => <div key={l.href}><Link to={l.href} className={on(l.href) ? 'on' : undefined} aria-current={at === l.href ? 'page' : undefined}>{l.label}<ArrowRight size={18} aria-hidden="true" /></Link>{l.mega && <div className="mn-s">{services.map(s => <Link key={s.id} to={s.href}>{s.title}</Link>)}</div>}</div>)}</nav>
         <Btn to="/contact/" icon={Send}>Get a Quote</Btn>
       </div>
     </>
@@ -94,5 +166,5 @@ export default function Layout({ children }) {
     document.querySelectorAll('[data-r]:not([data-in])').forEach(e => io.observe(e))
     return () => io.disconnect()
   }, [pathname])
-  return <><a href="#main" className="skip">Skip to content</a><Defs /><Header /><main id="main" key={pathname}>{children}</main><Footer /><Float /></>
+  return <><a href="#main" className="skip">Skip to content</a><Defs /><AgentTools /><Header /><main id="main" key={pathname} tabIndex="-1">{children}</main><Footer /><Float /></>
 }

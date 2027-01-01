@@ -18,6 +18,6 @@ Upload the contents of `dist/` to your hosting.
 | Colours, type and spacing | top of `src/styles/global.css` |
 | Illustrations | `src/components/Art.jsx` |
 
-**Real project screenshots:** put them in `public/work/` and set `image: '/work/name.webp'` on the project in `src/data/projects.js`.
+**Project screenshots:** keep source images in `src/assets/work/`. `npm run optimize:images` generates responsive WebP versions and a JPEG fallback in `public/work/`; set `image`, `imageWidth`, and `imageHeight` on the project in `src/data/projects.js`.
 
 **Contact form:** with `formEndpoint` empty, the form opens the message in WhatsApp or email. Set it to a URL that accepts a JSON POST to receive messages directly.

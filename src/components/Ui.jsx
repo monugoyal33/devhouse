@@ -79,14 +79,27 @@ export const ServiceCard = ({ s, i = 0 }) => (
   </Link>
 )
 
-export const ProjectCard = ({ p, i = 0, as: H = 'h3' }) => {
+export const ProjectImage = ({ p, sizes = '(max-width: 600px) 100vw, (max-width: 1180px) 50vw, 33vw', loading = 'lazy' }) => {
+  const base = p.image.replace(/\.[^.]+$/, '')
+  const widths = [...new Set([480, 800, 1200, p.imageWidth].filter(width => width <= p.imageWidth))]
+  return <picture>
+    <source
+      type="image/webp"
+      srcSet={widths.map(width => `${base}-${width}.webp ${width}w`).join(', ')}
+      sizes={sizes}
+    />
+    <img src={p.image} alt={p.title} loading={loading} decoding="async" width={p.imageWidth} height={p.imageHeight} />
+  </picture>
+}
+
+export const ProjectCard = ({ p, i = 0, as: H = 'h3', sizes }) => {
   const CardLink = p.liveUrl ? 'a' : Link
   const linkProps = p.liveUrl
     ? { href: p.liveUrl, target: '_blank', rel: 'noopener noreferrer' }
     : { to: `/portfolio/${p.slug}/` }
   return (
     <CardLink {...linkProps} className="pc" style={{ '--i': i }}>
-      <span className="pc-p">{p.image ? <img src={p.image} alt={p.title} loading="lazy" /> : <Art kind={p.art} label={`${p.title} illustration`} />}</span>
+      <span className="pc-p">{p.image ? <ProjectImage p={p} sizes={sizes} /> : <Art kind={p.art} label={`${p.title} illustration`} />}</span>
       <span className="pc-b"><small>{p.category}</small><H>{p.title}</H><span className="tx">{p.shortDescription}</span><span className="go"><ArrowRight size={19} aria-hidden="true" /></span></span>
     </CardLink>
   )

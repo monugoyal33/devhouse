@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Check, Clock, FileText, Figma, GitBranch, MessageSquare, Play } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Clock, FileText, Figma, GitBranch, MessageSquare, Pause, Play } from 'lucide-react'
 import { industries } from '../data/industries.js'
 import { timelines } from '../data/process.js'
 import { technologies } from '../data/technologies.js'
@@ -42,6 +42,8 @@ export function ProjectCarousel({ projects }) {
   const active = useRef(0)
   const reset = useRef(null)
   const [paused, setPaused] = useState(false)
+  const [interactionPaused, setInteractionPaused] = useState(false)
+  const stopped = paused || interactionPaused
   const resetTo = index => {
     const el = rail.current
     if (!el || !el.children[index]) return
@@ -69,10 +71,10 @@ export function ProjectCarousel({ projects }) {
     resetTo(1)
   }, [projects.length])
   useEffect(() => {
-    if (paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (stopped || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const interval = setInterval(() => go(1), 3500)
     return () => clearInterval(interval)
-  }, [paused, projects.length])
+  }, [stopped, projects.length])
   useEffect(() => () => clearTimeout(reset.current), [])
   const updateActive = e => {
     const el = e.currentTarget
@@ -96,10 +98,17 @@ export function ProjectCarousel({ projects }) {
   }
   const slides = [projects[projects.length - 1], ...projects, ...projects.slice(0, 4)]
   return (
-    <div className="project-carousel" role="region" aria-roledescription="carousel" aria-label="Featured projects" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <div className="project-carousel" role="region" aria-roledescription="carousel" aria-label="Featured projects" onMouseEnter={() => setInteractionPaused(true)} onMouseLeave={() => setInteractionPaused(false)} onFocusCapture={() => setInteractionPaused(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setInteractionPaused(false) }}>
+      <button type="button" className="carousel-toggle" aria-pressed={paused} aria-label={paused ? 'Resume carousel' : 'Pause carousel'} onClick={() => setPaused(value => !value)}>
+        {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+        {paused ? 'Resume carousel' : 'Pause carousel'}
+      </button>
       <button type="button" className="arw p" aria-label="Previous project" onClick={() => go(-1)}><ArrowLeft size={22} aria-hidden="true" /></button>
       <div className="project-track" ref={rail} onScroll={updateActive}>
-        {slides.map((p, i) => <div key={`${p.id}-${i}`} className="project-slide" role="group" aria-roledescription="slide" aria-label={`${((i - 1 + projects.length) % projects.length) + 1} of ${projects.length}: ${p.title}`} data-r={i > 0 && i <= projects.length ? '' : undefined} style={{ '--i': (i - 1 + projects.length) % projects.length }}><ProjectCard p={p} /></div>)}
+        {slides.map((p, i) => {
+          const clone = i === 0 || i > projects.length
+          return <div key={`${p.id}-${i}`} className="project-slide" role="group" aria-roledescription="slide" aria-label={`${((i - 1 + projects.length) % projects.length) + 1} of ${projects.length}: ${p.title}`} aria-hidden={clone || undefined} inert={clone ? '' : undefined} data-r={i > 0 && i <= projects.length ? '' : undefined} style={{ '--i': (i - 1 + projects.length) % projects.length }}><ProjectCard p={p} sizes="(max-width: 600px) 100vw, (max-width: 1180px) 50vw, 25vw" /></div>
+        })}
       </div>
       <button type="button" className="arw n" aria-label="Next project" onClick={() => go(1)}><ArrowRight size={22} aria-hidden="true" /></button>
     </div>

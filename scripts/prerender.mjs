@@ -23,6 +23,23 @@ const page = url => {
 for (const r of routes) { mkdirSync('dist' + r, { recursive: true }); writeFileSync(`dist${r}index.html`, page(r)) }
 writeFileSync('dist/404.html', page('/404/'))
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map(r => `  <url><loc>${site.url}${r}</loc></url>`).join('\n')}\n</urlset>\n`)
-writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`)
+const aiAgents = [
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Google-Extended',
+  'Bingbot',
+  'Applebot',
+  'Applebot-Extended',
+  'Amazonbot',
+  'DuckDuckBot',
+  'MistralAI-User',
+]
+writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\n${aiAgents.map(agent => `User-agent: ${agent}\nAllow: /`).join('\n\n')}\n\nSitemap: ${site.url}/sitemap.xml\n`)
 rmSync('.ssr', { recursive: true, force: true })
 console.log(`Prerendered ${routes.length} pages`)

@@ -1,0 +1,30 @@
+# DevHouse Technologies
+
+> DevHouse Technologies provides website UI/UX design, mobile app UI/UX design, web and backend development, and promotional video creation. This website is in English.
+
+The site publishes service descriptions, example projects, company information, its project process, and contact options. Project portfolio pages describe design concepts and delivered work; contact requests are sent only after a visitor chooses to submit them through the form, WhatsApp, or email.
+
+## Main pages
+
+- [Home](https://devhouse-omega.vercel.app/): Overview of services and selected projects.
+- [About](https://devhouse-omega.vercel.app/about/): Company and team overview.
+- [Services](https://devhouse-omega.vercel.app/services/): Overview of all services.
+- [Industries](https://devhouse-omega.vercel.app/industries/): Industries served.
+- [Technologies](https://devhouse-omega.vercel.app/technologies/): Tools and technologies used.
+- [Portfolio](https://devhouse-omega.vercel.app/portfolio/): Project portfolio.
+- [Our process](https://devhouse-omega.vercel.app/our-process/): Project stages and delivery process.
+- [Contact](https://devhouse-omega.vercel.app/contact/): Contact options and project enquiry form.
+
+## Services
+
+- [Website UI/UX design](https://devhouse-omega.vercel.app/services/website-ui-ux-design/)
+- [Mobile app UI/UX design](https://devhouse-omega.vercel.app/services/mobile-app-ui-ux-design/)
+- [Web and backend development](https://devhouse-omega.vercel.app/services/web-backend-development/)
+- [Promotional video creation](https://devhouse-omega.vercel.app/services/promotional-video-creation/)
+
+## Policies
+
+- [Privacy policy](https://devhouse-omega.vercel.app/privacy-policy/)
+- [Terms and conditions](https://devhouse-omega.vercel.app/terms-and-conditions/)
+
+For the complete list of public pages, see the [XML sitemap](https://devhouse-omega.vercel.app/sitemap.xml).

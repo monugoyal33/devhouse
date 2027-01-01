@@ -46,14 +46,14 @@ export default function ContactForm({ service = '' }) {
     </div>
   )
   return (
-    <form className="form" onSubmit={submit} noValidate>
-      <div className="fw fh"><span className="tile"><Mail size={22} aria-hidden="true" /></span><div><h2>Tell us about your project</h2><p>We reply within 24 hours.</p></div></div>
-      <F id="f-name" label="Full name" req err={e.name}><input autoComplete="name" {...bind('name')} /></F>
-      <F id="f-email" label="Email" req err={e.email}><input type="email" autoComplete="email" {...bind('email')} /></F>
+    <form className="form" onSubmit={submit} noValidate aria-labelledby="contact-form-title">
+      <div className="fw fh"><span className="tile"><Mail size={22} aria-hidden="true" /></span><div><h2 id="contact-form-title">Tell us about your project</h2><p>We reply within 24 hours.</p></div></div>
+      <F id="f-name" label="Full name" req err={e.name}><input required autoComplete="name" {...bind('name')} /></F>
+      <F id="f-email" label="Email" req err={e.email}><input required type="email" autoComplete="email" {...bind('email')} /></F>
       <F id="f-phone" label="Phone"><input type="tel" autoComplete="tel" {...bind('phone')} /></F>
-      <F id="f-service" label="Service" req err={e.service}><select {...bind('service')}><option value="">Select a service</option>{services.map(s => <option key={s.id}>{s.title}</option>)}</select></F>
+      <F id="f-service" label="Service" req err={e.service}><select required {...bind('service')}><option value="">Select a service</option>{services.map(s => <option key={s.id}>{s.title}</option>)}</select></F>
       <F id="f-budget" label="Budget (optional)" wide><select {...bind('budget')}><option value="">Select a range</option>{budgets.map(b => <option key={b}>{b}</option>)}</select></F>
-      <F id="f-message" label="Project details" req err={e.message} wide><textarea rows="4" {...bind('message')} /></F>
+      <F id="f-message" label="Project details" req err={e.message} wide><textarea required rows="4" {...bind('message')} /></F>
       <button className="btn fw" disabled={state === 'sending'}><Send size={19} aria-hidden="true" />{state === 'sending' ? 'Sending…' : 'Send Message'}</button>
     </form>
   )
